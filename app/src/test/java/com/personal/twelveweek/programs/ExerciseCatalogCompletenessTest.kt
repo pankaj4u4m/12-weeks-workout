@@ -39,7 +39,7 @@ class ExerciseCatalogCompletenessTest {
         "Side Plank", "Pigeon Pose", "Side Stretch", "Side-Lying Floor Stretch",
         "Knee to Chest Stretch", "Side Lunge Stretch", "Clamshell", "Donkey Kicks",
         "Single Leg Calf Raise", "Single Leg Glute Bridge", "Static Lunge",
-        "Split Squats", "Pallof Press"
+        "Split Squats", "Pallof Press", "Bent-Knee Calf Stretch", "Thoracic Open Book", "Ankle Rock"
     )
 
     private val FORBIDDEN_HOME_EQUIPMENT_TOKENS = listOf(
@@ -56,7 +56,7 @@ class ExerciseCatalogCompletenessTest {
     }
 
     private fun hasMedia(obj: JsonObject): Boolean =
-        listOf("wgerId", "exerciseDbId", "freeExerciseDbId", "bundledMediaAsset", "externalMediaUrl")
+        listOf("wgerId", "exerciseDbId", "freeExerciseDbId", "bundledMediaAsset", "externalMediaUrl", "demoPageUrl")
             .any { key -> obj[key]?.jsonPrimitive?.contentOrNull != null }
 
     @Test
