@@ -550,6 +550,8 @@ private fun TodayScreen(
             }
         }
 
+        item { com.personal.twelveweek.RecoveryCard() }
+
         item {
             Text("Your 12-week route", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(10.dp))
