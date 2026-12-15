@@ -146,4 +146,20 @@ class ProgramJsonTest {
         assertEquals("https://upload.wikimedia.org/wikipedia/commons/a/ac/Jumpingjacks.gif", exercises[0].externalMediaUrl)
         assertNull(exercises[1].externalMediaUrl)
     }
+    @Test
+    fun `curated demo links survive parsing and unsafe schemes are ignored`() {
+        val json = """
+            {"id":"private","title":"Mobility","weeks":[{"number":1,"workouts":[{"index":1,"sections":[
+              {"title":"Mobility","exercises":[
+                {"raw":"30s Wall Slide","name":"Wall Slide","seconds":30,"demoPageUrl":"https://www.rehabhero.ca/exercise/serratus-wall-slide"},
+                {"raw":"30s Pause","name":"Pause","seconds":30},
+                {"raw":"30s Test","name":"Test","seconds":30,"demoPageUrl":"javascript:alert(1)"}
+              ]}
+            ]}]}]}
+        """.trimIndent()
+        val exercises = parseProgram(json).weeks[0].workouts[0].sections[0].exercises
+        assertEquals("https://www.rehabhero.ca/exercise/serratus-wall-slide", exercises[0].demoPageUrl)
+        assertNull(exercises[1].demoPageUrl)
+        assertNull(exercises[2].demoPageUrl)
+    }
 }

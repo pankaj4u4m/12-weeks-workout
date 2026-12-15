@@ -33,7 +33,9 @@ data class Exercise(
     /** One-off free/no-key media hotlink for an exercise that doesn't fit
      *  any of the id-based providers above. Verified individually (correct
      *  movement, redistributable license) and credited in `CREDITS.md`. */
-    val externalMediaUrl: String? = null
+    val externalMediaUrl: String? = null,
+    /** Source-hosted professional demonstration; opened on demand, not copied. */
+    val demoPageUrl: String? = null
 ) {
     val isTimed: Boolean get() = seconds != null
 

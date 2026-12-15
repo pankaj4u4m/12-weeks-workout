@@ -27,7 +27,13 @@ class ProgramLibrary(
     suspend fun index(): List<IndexEntry> {
         val json = readCacheOrAsset("index.json", "programs/index.json")
         val synced = json?.let { runCatching { parseIndex(it) }.getOrDefault(emptyList()) }.orEmpty()
-        return synced + readCustomIndex()
+        val bundled = assets.read("programs/index.json")
+            ?.let { runCatching { parseIndex(it) }.getOrDefault(emptyList()) }.orEmpty()
+        // A private bundled program must remain visible after public index sync.
+        val customEntries = readCustomIndex()
+        val customIds = customEntries.map { it.meta.id }.toSet()
+        return (synced + bundled).distinctBy { it.meta.id }
+            .filterNot { it.meta.id in customIds } + customEntries
     }
 
     suspend fun load(id: String): LibraryProgram? {

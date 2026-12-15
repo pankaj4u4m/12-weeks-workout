@@ -402,7 +402,13 @@ fun WebGuidedSessionScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.height(8.dp))
-        WebCoachCueCard(coachCueText)
+        WebCoachCueCard(step.exercise.raw.substringAfter(" · ", "").ifBlank { coachCueText })
+        step.exercise.demoPageUrl?.let { url ->
+            TextButton(onClick = {
+                if (timerActive) toggleTimerActive()
+                webOpenUrl(url)
+            }) { Text("Watch professional demonstration") }
+        }
         Spacer(Modifier.height(12.dp))
 
         Row(

@@ -452,7 +452,13 @@ fun GuidedSessionScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.height(8.dp))
-        CoachCueCard(coachCueText)
+        CoachCueCard(step.exercise.raw.substringAfter(" · ", "").ifBlank { coachCueText })
+        step.exercise.demoPageUrl?.let { url ->
+            TextButton(onClick = {
+                if (timerActive) toggleTimerActive()
+                runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
+            }) { Text("Watch professional demonstration") }
+        }
         Spacer(Modifier.height(12.dp))
 
         Row(

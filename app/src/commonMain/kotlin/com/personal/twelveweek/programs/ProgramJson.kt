@@ -30,7 +30,8 @@ private data class ExerciseDto(
     val exerciseDbId: String? = null,
     val freeExerciseDbId: String? = null,
     val bundledMediaAsset: String? = null,
-    val externalMediaUrl: String? = null
+    val externalMediaUrl: String? = null,
+    val demoPageUrl: String? = null
 )
 
 @Serializable
@@ -92,7 +93,8 @@ private fun ExerciseDto.toDomain() = Exercise(
     exerciseDbId = exerciseDbId,
     freeExerciseDbId = freeExerciseDbId,
     bundledMediaAsset = bundledMediaAsset,
-    externalMediaUrl = externalMediaUrl
+    externalMediaUrl = externalMediaUrl,
+    demoPageUrl = demoPageUrl?.takeIf { it.startsWith("https://") }
 )
 
 private fun SectionDto.toDomain() = Section(

@@ -49,6 +49,24 @@
       "weeks": 12,
       "file": "programs/program-3.json",
       "sessionMinutes": 20
+    },
+    {
+      "id": "program-4",
+      "title": "Mobility & Full Body · Knee-Friendly",
+      "level": "INTERMEDIATE",
+      "focusAreas": [
+        "FULL_BODY",
+        "LEGS",
+        "STRENGTH",
+        "CORE",
+        "UPPER_BODY"
+      ],
+      "equipment": [
+        "HOME"
+      ],
+      "sessionMinutes": 14,
+      "weeks": 12,
+      "file": "programs/program-4.json"
     }
   ]
 }
